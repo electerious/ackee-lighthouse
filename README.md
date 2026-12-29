@@ -41,6 +41,13 @@ ACKEE_ENDPOINT=https://ackee.example.com/api
 ACKEE_EVENT_ID=a26932b8-a088-4fc1-b723-c3ea5b9ba9e4,6bad9a10-ed63-447b-b026-086b80da15d2
 URL=https://a.example.com,https://b.example.com
 AUDIT=speed-index.numericValue
+BROWSER_PATH=/path/to/chromium
+```
+
+`BROWSER_PATH` is optional. When omitted or blank, `chrome-launcher` detects an installed Chrome executable automatically. Set it to use another Chromium-based browser, for example:
+
+```
+BROWSER_PATH=C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe
 ```
 
 ### 3. Install ackee-lighthouse

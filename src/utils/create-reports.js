@@ -4,9 +4,11 @@ import createAction from '../api/create-action.js'
 import createReport from './create-report.js'
 import signale from './signale.js'
 
-export default async function createReports(endpoint, headers, events, urls, audit) {
+export default async function createReports(endpoint, headers, events, urls, audit, browserPath) {
+  const trimmedBrowserPath = typeof browserPath === 'string' ? browserPath.trim() : ''
   const browser = await chromeLauncher.launch({
     chromeFlags: ['--headless'],
+    ...(trimmedBrowserPath && { chromePath: trimmedBrowserPath }),
   })
 
   signale.start(`Headless browser running on port ${browser.port}`)
