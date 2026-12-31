@@ -31,9 +31,9 @@
     "test": "npm run lint"
   },
   "dependencies": {
-    "chrome-launcher": "^1.2.1",
+    "chrome-launcher": "^1.2.3",
     "dot-prop": "^10.2.0",
-    "lighthouse": "^13.5.0",
+    "lighthouse": "^13.9.1",
     "signale": "^1.4.0"
   },
   "devDependencies": {
