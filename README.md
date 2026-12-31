@@ -53,7 +53,7 @@ npm ci
 
 ackee-lighthouse will create a Lighthouse report for every URL specified in the environment. The `AUDIT` option must be a [dot path](https://github.com/sindresorhus/dot-prop) that selects a single value from the Lighthouse report. It defaults to `speed-index.numericValue`, which will report the speed index as a numeric value (in milliseconds). ackee-lighthouse will send the selected value to the specified Ackee event.
 
-Multiple URLs are handled so that the first URL uses the first event id, the second URL uses the second event id, and so on.
+`ACKEE_ENDPOINT`, `ACKEE_EVENT_ID` and `URL` are required. For multiple URLs, provide one event ID per URL in the same order. Both comma-separated lists must contain the same number of non-empty entries.
 
 ```sh
 npm start

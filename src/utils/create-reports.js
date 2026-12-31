@@ -9,25 +9,27 @@ export default async function createReports(endpoint, headers, events, urls, aud
     chromeFlags: ['--headless'],
   })
 
-  signale.start(`Headless browser running on port ${browser.port}`)
+  try {
+    signale.start(`Headless browser running on port ${browser.port}`)
 
-  for (const [index, url] of urls.entries()) {
-    const event = events[index]
+    for (const [index, url] of urls.entries()) {
+      const event = events[index]
 
-    signale.await(`Running tests for ${url}`)
+      signale.await(`Running tests for ${url}`)
 
-    const action = await createReport(url, audit, browser)
-    if (action.value == null) {
-      signale.warn(`Lighthouse failed to create report for ${url}`)
-      continue
+      const action = await createReport(url, audit, browser)
+      if (action.value == null) {
+        signale.warn(`Lighthouse failed to create report for ${url}`)
+        continue
+      }
+
+      signale.success(`Reporting value ${action.value} for ${url} to event ${event.id}`)
+
+      const actionId = await createAction(endpoint, headers, event, action)
+
+      signale.success(`Created action with id ${actionId}`)
     }
-
-    signale.success(`Reporting value ${action.value} for ${url} to event ${event.id}`)
-
-    const actionId = await createAction(endpoint, headers, event, action)
-
-    signale.success(`Created action with id ${actionId}`)
+  } finally {
+    await browser.kill()
   }
-
-  await browser.kill()
 }
