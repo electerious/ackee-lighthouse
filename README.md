@@ -16,13 +16,11 @@ A script that runs continuously thanks to GitHub Actions and sends [Lighthouse](
 
 ### 1. Install dependencies
 
-ackee-lighthouse dependents on …
+ackee-lighthouse requires
 
-- [Node.js](https://nodejs.org/en/) (v24 or higher)
+- [Node.js](https://nodejs.org/en/) (v24.15.0 or higher)
 - [npm](https://www.npmjs.com)
 - [Chrome](https://www.google.com/chrome/index.html)
-
-Make sure to install and update all dependencies before you continue. The installation instructions for the individual dependencies can be found on the linked websites.
 
 ### 2. Create the configuration
 
@@ -48,7 +46,7 @@ AUDIT=speed-index.numericValue
 Install all required dependencies.
 
 ```sh
-npm install
+npm ci
 ```
 
 ### 4. Run ackee-lighthouse
